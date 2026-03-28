@@ -656,13 +656,13 @@ class Content(Visual):
             if post_style is not None:
                 line = line.stylize(post_style)
 
+            line = line.expand_tabs(tab_size)
+
             if selection_style is not None and (span := get_span(y)) is not None:
                 start, end = span
                 if end == -1:
                     end = len(line.plain)
                 line = line.stylize(selection_style, start, end)
-
-            line = line.expand_tabs(tab_size)
 
             if no_wrap:
                 if overflow == "fold":
