@@ -4219,7 +4219,7 @@ class Widget(DOMNode):
         """
         visual = self._render()
         if isinstance(visual, (Text, Content)):
-            text = str(visual)
+            text = str(visual).expandtabs(self.app.console.tab_size)
         else:
             return None
         return selection.extract(text), "\n"
